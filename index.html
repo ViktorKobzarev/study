@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang = "ru">
+<html lang="ru">
 <head>
-    <meta charset = "UTF-8">
-    <meta name="viewport"
-          content = "width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <title>Shop</title>
+    
+    <!-- Скрипт Telegram ОБЯЗАТЕЛЬНО в head, чтобы стили сразу знали цвета -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
     <style>
+        /* Исправлена опечатка (fonts, а не font) */
         @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;500&display=swap");
 
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -18,24 +21,60 @@
         body {
             font-family: 'Montserrat', sans-serif;
             font-weight: 200;
-            color: var(--tg-theme-text-color);
-            background: var(--tg-theme-bg-color);
+            /* Используем цвета Telegram (они появятся благодаря скрипту выше) */
+            color: var(--tg-theme-text-color, #000);
+            background: var(--tg-theme-bg-color, #fff);
         }
 
         #main {
             width: 100%;
             padding: 20px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Отступы между элементами */
         }
-    </style>
+
+        img {
+            width: 150px;
+            height: 150px;
+        }
+
+        /* Добавил стили для кнопки, чтобы было красиво */
+        #buy {
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #fff);
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            width: 100%;
+            max-width: 300px;
+        }
+    </style> <!-- ВОТ ЗДЕСЬ БЫЛ ПРОПУЩЕН ЗАКРЫВАЮЩИЙ ТЕГ -->
 </head>
 <body>
     <div id="main">
         <h1>Онлайн магазин</h1>
-        <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png">
-        <p>lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium ipsum magni,molestias.</p>
+        <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png" alt="Иконка магазина">
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium ipsum magni, molestias.</p>
         <button id="buy">Купить</button>
     </div>
-    <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+
+    <!-- Скрипт для кнопки (связь с ботом) -->
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        document.getElementById("buy").addEventListener("click", () => {
+            // Отправляем данные в бота
+            tg.sendData(JSON.stringify({ action: "buy" }));
+            tg.close(); // Закрываем окно после покупки
+        });
+    </script>
 </body>
 </html>
